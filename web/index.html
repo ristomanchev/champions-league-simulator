@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Champions League simulator 2026/27</title>
+  <meta name="description" content="Every club's chances in the 2026/27 Champions League, what-if results, and how much the draw mattered.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23257de0'/><circle cx='16' cy='16' r='5' fill='white'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Champions League simulator <span>2026/27</span></h1>
+      <p id="asof" class="muted"></p>
+    </div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-chances" aria-controls="chances" aria-selected="true">Chances</button>
+      <button role="tab" id="tab-luck" aria-controls="luck" aria-selected="false">Luck of the draw</button>
+      <button role="tab" id="tab-quality" aria-controls="quality" aria-selected="false">How good is it?</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="chances" role="tabpanel" aria-labelledby="tab-chances">
+      <div class="columns">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Who gets through?</h2>
+              <p class="muted">The top 8 go straight to the round of 16. Places 9 to 24 go to the play-offs.</p>
+            </div>
+            <ul class="legend" aria-label="Bar colours">
+              <li><i class="swatch s-top8"></i>Top 8</li>
+              <li><i class="swatch s-playoff"></i>Play-offs</li>
+              <li><i class="swatch s-out"></i>Out</li>
+            </ul>
+          </div>
+          <div class="scroll">
+            <table id="table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note">“Through” means the top 24. Small numbers show the change from your picks.</p>
+        </div>
+        <aside class="card" id="matches-card">
+          <div class="card-head">
+            <div>
+              <h2>What if?</h2>
+              <p class="muted">Pick results and the chances update. Numbers are the model's chances in %.</p>
+            </div>
+            <button id="reset" class="quiet" disabled>Clear picks</button>
+          </div>
+          <p id="status" class="muted" role="status"></p>
+          <div id="matches"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="luck" role="tabpanel" aria-labelledby="tab-luck" hidden>
+      <div class="card">
+        <h2>What moves a club's points</h2>
+        <p class="muted">Typical swing over the eight matches, in points (one standard deviation)</p>
+        <div id="swing"></div>
+        <p id="swing-text"></p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Who was helped by the draw?</h2>
+            <p class="muted">Expected points from each club's real opponents, compared with its average over <span id="n-draws"></span> other draws UEFA's rules allow (difference in points)</p>
+          </div>
+          <ul class="legend" aria-label="Marks">
+            <li><i class="dot kind"></i>Kinder than average</li>
+            <li><i class="dot hard"></i>Harder than average</li>
+            <li><i class="range-key"></i>Where 90% of draws fall</li>
+          </ul>
+        </div>
+        <div id="draw-plot"></div>
+        <p class="note">Based on club strengths from before the first match, so later results don't affect it. “Top 8” compares the chance with an average draw and with the real one, as it stood in September.</p>
+      </div>
+    </section>
+
+    <section id="quality" role="tabpanel" aria-labelledby="tab-quality" hidden>
+      <div class="columns even">
+        <div class="card">
+          <h2>When it says 70%, does it happen 70% of the time?</h2>
+          <p class="muted">Top-8 and top-24 forecasts for 2024/25 and 2025/26, grouped by the chance given</p>
+          <div id="calibration"></div>
+          <p class="note">A perfect forecaster's dots sit on the line. Between 50% and 80% the simulator has been a little too confident, though each of those dots rests on only 30 to 45 forecasts.</p>
+        </div>
+        <div class="card">
+          <h2>Error of past forecasts</h2>
+          <p class="muted">Brier score over the last two seasons; lower is better, 0 is perfect</p>
+          <div id="skill" class="scroll"></div>
+          <h3>Picking the winner is much harder</h3>
+          <p id="champions"></p>
+        </div>
+      </div>
+      <div class="card prose">
+        <h2>How it works</h2>
+        <p><b>Strength.</b> Every club gets an attack and a defence rating from about three years of league and European results, with recent matches counting more. European matches, qualifiers included, show how the leagues compare, so a Norwegian club can be measured against an English one.</p>
+        <p><b>Season.</b> The remaining matches are played out many times with UEFA's real ranking rules, bracket and two-leg ties. Each run uses slightly different strengths, because nobody knows them exactly.</p>
+        <p><b>Testing.</b> The settings were chosen on 2022/23 and 2023/24. Everything on this page is measured on later seasons.</p>
+        <h3>What it doesn't know</h3>
+        <ul>
+          <li>Injuries, suspensions, transfers and rested players.</li>
+          <li>Domestic results from leagues outside the top seven associations. Those clubs are rated on European matches only, so their ratings are less certain.</li>
+          <li>How much teams change between now and the spring, which probably makes late-round chances a little too confident.</li>
+          <li>Yellow and red cards, the ninth tie-breaker.</li>
+        </ul>
+        <p class="muted">Data: Wikipedia (CC BY-SA 4.0), openfootball (CC0) and football-data.org through Kaggle (CC BY-NC-SA 4.0). Not connected to UEFA. Not betting advice.</p>
+      </div>
+    </section>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

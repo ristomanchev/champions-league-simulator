@@ -1,0 +1,180 @@
+{
+  "id": "riste99/uefa-club-competition-results-since-2020",
+  "title": "UEFA Club Competition Results Since 2020",
+  "subtitle": "Champions, Europa and Conference League matches, with all qualifying rounds",
+  "isPrivate": true,
+  "description": "Every match of the **Champions League**, **Europa League** and **Conference League** since 2020/21, including the qualifying rounds and the fixtures of 2026/27 that are still to be played. I collected it for a Champions League simulator, where I needed clean results from all three competitions in one table.\n\n### What makes it easy to use\n\n- **One name per club.** A club is always named after its English Wikipedia article, so *Bayern Munich* and *FC Bayern Munich* are never two different clubs.\n- **Scores after 90 minutes.** Goals in extra time and penalties are not mixed in. `aet` marks the matches that went further, and `won` says who won on the night.\n- **Matches that were never played have no score.** Awarded 3-0 results and cancelled matches are marked in `status`.\n- **Real home advantage.** `neutral` marks finals and home matches that were moved to another country, for example because of Covid travel rules or war.\n\n### Files\n\n- `european_matches.csv`: the matches of the three competitions.\n- `pots.csv`: the draw pots and UEFA coefficients of the Champions League since the new format started in 2024/25.\n- `domestic_matches_2020_2022.csv`: league matches of seven countries from 2020/21 to 2022/23, with the same club names.\n- `uclsim/`: the Python code of my simulator. It also contains the code that collects this data. The full project is on [GitHub](https://github.com/ristomanchev/champions-league-simulator).\n\nA season is named by its first year, so `2026` means 2026/27.\n\n### Known gaps\n\n- One match (Hradec Králové - Panathinaikos, 27 August 2026) has no 90-minute score, because it went to extra time and the goal times are missing in the source.\n- `neutral` is worked out from the stadium. If clubs from only one country have ever used a foreign stadium in this data, it can be missed.\n\n### Sources and licences\n\n- European matches and pots come from the English [Wikipedia](https://en.wikipedia.org/wiki/UEFA_Champions_League) pages of each season, and are shared under the same licence, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).\n- The league matches come from [openfootball](https://github.com/openfootball/football.json), which is in the public domain (CC0).\n- The code in `uclsim/` is under the MIT licence.\n\nThis dataset has no connection with UEFA. If you find a mistake, please open a discussion and I will fix it.\n",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0"
+    }
+  ],
+  "keywords": [
+    "football",
+    "sports",
+    "europe",
+    "tabular"
+  ],
+  "expectedUpdateFrequency": "monthly",
+  "resources": [
+    {
+      "path": "european_matches.csv",
+      "description": "Champions League (UCL), Europa League (UEL) and Conference League (UECL) matches since 2020/21, qualifiers included.",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "description": "First year of the season: 2026 means 2026/27.",
+            "type": "year"
+          },
+          {
+            "name": "date",
+            "description": "Day of the match (local date).",
+            "type": "datetime"
+          },
+          {
+            "name": "comp",
+            "description": "Competition: UCL, UEL or UECL.",
+            "type": "string"
+          },
+          {
+            "name": "stage",
+            "description": "qualifying, main (group stage or league phase), knockout or final.",
+            "type": "string"
+          },
+          {
+            "name": "home",
+            "description": "Home club, named after its English Wikipedia article.",
+            "type": "string"
+          },
+          {
+            "name": "away",
+            "description": "Away club, named after its English Wikipedia article.",
+            "type": "string"
+          },
+          {
+            "name": "home_country",
+            "description": "Football association of the home club, as a three-letter code.",
+            "type": "string"
+          },
+          {
+            "name": "away_country",
+            "description": "Football association of the away club, as a three-letter code.",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "description": "played, scheduled, awarded (result given by UEFA, not played) or cancelled.",
+            "type": "string"
+          },
+          {
+            "name": "home_goals",
+            "description": "Goals of the home club after 90 minutes, without extra time or penalties. Empty if the match has not been played or the 90-minute score is unknown.",
+            "type": "numeric"
+          },
+          {
+            "name": "away_goals",
+            "description": "Goals of the away club after 90 minutes, without extra time or penalties. Empty if the match has not been played or the 90-minute score is unknown.",
+            "type": "numeric"
+          },
+          {
+            "name": "neutral",
+            "description": "True if the match was not played in the home club's country, or if it is a final.",
+            "type": "boolean"
+          },
+          {
+            "name": "aet",
+            "description": "True if the match went to extra time.",
+            "type": "boolean"
+          },
+          {
+            "name": "won",
+            "description": "Who won on the night, extra time and penalties included: home or away. Empty for a draw or a match without a score.",
+            "type": "string"
+          },
+          {
+            "name": "stadium",
+            "description": "Stadium / city, as linked on Wikipedia.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "pots.csv",
+      "description": "Draw pots of the Champions League league phase, 2024/25 to 2026/27.",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "description": "First year of the season.",
+            "type": "year"
+          },
+          {
+            "name": "pot",
+            "description": "Draw pot, 1 to 4.",
+            "type": "numeric"
+          },
+          {
+            "name": "club",
+            "description": "Club, with the same name as in the match files.",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "description": "Football association, as a three-letter code.",
+            "type": "string"
+          },
+          {
+            "name": "coefficient",
+            "description": "The club's UEFA coefficient at the time of the draw.",
+            "type": "numeric"
+          }
+        ]
+      }
+    },
+    {
+      "path": "domestic_matches_2020_2022.csv",
+      "description": "League matches of England, Spain, Germany, Italy, France, the Netherlands and Portugal, 2020/21 to 2022/23.",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "description": "First year of the season.",
+            "type": "year"
+          },
+          {
+            "name": "date",
+            "description": "Day of the match.",
+            "type": "datetime"
+          },
+          {
+            "name": "comp",
+            "description": "Country of the league: ENG, ESP, GER, ITA, FRA, NED or POR.",
+            "type": "string"
+          },
+          {
+            "name": "home",
+            "description": "Home club, with the same name as in the European matches.",
+            "type": "string"
+          },
+          {
+            "name": "away",
+            "description": "Away club, with the same name as in the European matches.",
+            "type": "string"
+          },
+          {
+            "name": "home_goals",
+            "description": "Goals of the home club.",
+            "type": "numeric"
+          },
+          {
+            "name": "away_goals",
+            "description": "Goals of the away club.",
+            "type": "numeric"
+          }
+        ]
+      }
+    }
+  ]
+}

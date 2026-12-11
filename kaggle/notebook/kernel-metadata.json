@@ -1,0 +1,19 @@
+{
+  "id": "riste99/did-the-draw-decide-it-champions-league-26-27",
+  "title": "Did the Draw Decide It? Champions League 26/27",
+  "code_file": "did-the-draw-decide-it.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": ["football", "data visualization"],
+  "dataset_sources": [
+    "riste99/uefa-club-competition-results-since-2020",
+    "adrianjuliusaluoch/live-european-football-match-results"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
